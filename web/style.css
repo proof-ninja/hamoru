@@ -147,6 +147,16 @@ button:active { background: var(--accent-dark); }
   color: var(--muted);
 }
 
+.more {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.more a {
+  color: var(--accent-dark);
+  font-weight: bold;
+}
+
 @media (max-width: 600px) {
   .keyboard { height: 180px; }
 }
