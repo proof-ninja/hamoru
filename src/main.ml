@@ -34,12 +34,12 @@ let num x = U.inject (Js.number_of_float x)
 let call o m args = U.meth_call o m (Array.of_list args)
 let get o k = U.get o (Js.string k)
 
-type audio = { ctx : U.any; out : U.any; wave : U.any }
+type audio = { ctx : U.any; out : U.any; vol : U.any; wave : U.any }
 
 let audio : audio option ref = ref None
 
-let volume = ref 0.8
-let master_level () = 1.6 *. !volume *. !volume
+let volume = ref 0.5
+let master_level () = 4. *. !volume *. !volume
 
 let make_audio () =
   let ctor = get U.global "AudioContext" in
@@ -49,9 +49,11 @@ let make_audio () =
   U.set (get comp "threshold") (Js.string "value") (num (-12.));
   U.set (get comp "ratio") (Js.string "value") (num 6.);
   let master = call ctx "createGain" [] in
-  U.set (get master "gain") (Js.string "value") (num (master_level ()));
+  let vol = call ctx "createGain" [] in
+  U.set (get vol "gain") (Js.string "value") (num (master_level ()));
   ignore (call master "connect" [ comp ]);
-  ignore (call comp "connect" [ get ctx "destination" ]);
+  ignore (call comp "connect" [ vol ]);
+  ignore (call vol "connect" [ get ctx "destination" ]);
   let partials = [| 0.; 1.; 0.45; 0.22; 0.12; 0.06; 0.03; 0.015 |] in
   let f32 a =
     U.new_obj (get U.global "Float32Array")
@@ -59,7 +61,7 @@ let make_audio () =
   in
   let real = f32 (Array.make (Array.length partials) 0.) in
   let wave = call ctx "createPeriodicWave" [ real; f32 partials ] in
-  { ctx; out = master; wave }
+  { ctx; out = master; vol; wave }
 
 let get_audio () =
   let a =
@@ -227,7 +229,7 @@ let setup_controls () =
             | None -> ()
             | Some a ->
                 ignore
-                  (call (get a.out "gain") "setTargetAtTime"
+                  (call (get a.vol "gain") "setTargetAtTime"
                      [ num (master_level ()); num (now a); num 0.03 ]));
             Js._true));
   (by_id "stop")##.onclick :=
@@ -235,6 +237,7 @@ let setup_controls () =
         stop_all ();
         Js._false)
 
+(** HTML 側から <script src="main.bc.js"> で呼ばれるエントリポイント *)
 let () =
   setup_controls ();
   build_keyboard ()
