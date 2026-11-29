@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハーモニーけんばん</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>🎵 ハーモニーけんばん</h1>
+  <p class="lead">けんばんを おすと 音が なりつづけるよ。もう一回 おすと とまるよ。<br>いくつも おして きれいな和音を さがしてみよう！</p>
+
+  <section class="controls">
+    <label>音律（おんりつ）・根音（こんおん）
+      <select id="tuning"></select>
+    </label>
+    <label>基準（きじゅん）ピッチ
+      <select id="a4">
+        <option value="440" selected>A = 440 Hz</option>
+        <option value="442">A = 442 Hz</option>
+      </select>
+    </label>
+    <label class="volume">🔊 おとの 大きさ
+      <input id="volume" type="range" min="0" max="100" value="80">
+    </label>
+    <button id="stop" type="button">ぜんぶ とめる</button>
+  </section>
+
+  <div id="kb-scroll" class="kb-scroll">
+    <div id="keyboard" class="keyboard"></div>
+  </div>
+</main>
+<script src="main.bc.wasm.js" defer></script>
+</body>
+</html>
