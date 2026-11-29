@@ -1,7 +1,6 @@
 # Pure Intonation
 
-こちらから利用できます↓
-https://proof-ninja.github.io/pure-intonation/
+こちらから利用できます→https://proof-ninja.github.io/pure-intonation/
 
 - ブラウザだけで動く、ハーモニーディレクター風の鍵盤アプリです。
 - 純正律の和音の響きを、子どもでも鍵盤を押すだけで体験できます。
