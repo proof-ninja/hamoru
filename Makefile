@@ -12,7 +12,7 @@ dist: build
 	chmod -R u+w dist
 
 serve: dist
-	cd dist && python3 -m http.server 8000
+	ocaml tools/serve.ml dist 8000
 
 clean:
 	dune clean && rm -rf dist
