@@ -4,6 +4,12 @@
 
 (generate_opam_files true)
 
+(license MIT)
+
+(authors "proof-ninja")
+
+(maintainers "proof-ninja")
+
 (source
  (github proof-ninja/hamoru))
 
