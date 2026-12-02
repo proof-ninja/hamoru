@@ -5,7 +5,7 @@
 (generate_opam_files true)
 
 (source
- (github proof-ninja/pure-intonation))
+ (github proof-ninja/hamoru))
 
 (package
  (name pure-intonation)
