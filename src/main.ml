@@ -22,6 +22,7 @@ let is_black n = List.mem (pc n) [ 1; 3; 6; 8; 10 ]
 
 (* 平均律(Equal Temperament)における周波数 *)
 let et_freq a4 note = a4 *. (2. ** (float_of_int (note - 69) /. 12.))
+
 (* 純正律(Pure Intonation)における周波数 *)
 let pi_freq a4 root note =
   let i = pc (note - root) in
@@ -93,16 +94,14 @@ let start_voice a setting note =
   Hashtbl.replace voices note { osc; amp }
 
 let stop_voice a note =
-  match Hashtbl.find_opt voices note with
-  | Some v ->
-      let t = now a in
-      let g = get v.amp "gain" in
-      ignore (call g "cancelScheduledValues" [ num t ]);
-      ignore (call g "setValueAtTime" [ get g "value"; num t ]);
-      ignore (call g "linearRampToValueAtTime" [ num 0.; num (t +. 0.12) ]);
-      ignore (call v.osc "stop" [ num (t +. 0.15) ]);
-      Hashtbl.remove voices note
-  | None -> ()
+  let v = Hashtbl.find voices note in
+  let t = now a in
+  let g = get v.amp "gain" in
+  ignore (call g "cancelScheduledValues" [ num t ]);
+  ignore (call g "setValueAtTime" [ get g "value"; num t ]);
+  ignore (call g "linearRampToValueAtTime" [ num 0.; num (t +. 0.12) ]);
+  ignore (call v.osc "stop" [ num (t +. 0.15) ]);
+  Hashtbl.remove voices note
 
 let retune_voices a setting =
   let t = now a in
@@ -147,8 +146,10 @@ let toggle a note =
   else start_voice a (read_setting ()) note;
   refresh_key note
 
+let get_keys tbl = Hashtbl.to_seq_keys tbl |> List.of_seq
+
 let stop_all a =
-  Hashtbl.fold (fun m _ acc -> m :: acc) voices [] |> List.iter (stop_voice a);
+  get_keys voices |> List.iter (stop_voice a);
   refresh_all ()
 
 let whites_between lo hi =
