@@ -1,6 +1,6 @@
 (lang dune 3.17)
 
-(name pure-intonation)
+(name hamoru)
 
 (generate_opam_files true)
 
@@ -14,7 +14,7 @@
  (github proof-ninja/hamoru))
 
 (package
- (name pure-intonation)
+ (name hamoru)
  (synopsis "Harmony director with just intonation for the web")
  (allow_empty)
  (depends
